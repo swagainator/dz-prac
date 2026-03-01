@@ -8,19 +8,17 @@ int main() {
     int a1[] = {2, 5, 8};
     int a2[] = {3, 6, 9};
 
-    const int* arrs[] = {a0, a1, a2};
+    const int* arrays[] = {a0, a1, a2};
     size_t sizes[] = {3, 3, 3};
 
-    const size_t total = 9;
-    int out[total];
+    int result[9];
+    int* last = merge<int>(arrays, 3, sizes, result);
 
-    int* end = merge<int>(arrs, 3, sizes, out);
-
-    for (int* p = out; p != end; ++p) {
+    for (int* p = result; p != last; ++p) {
         std::cout << *p << " ";
     }
     std::cout << "\n";
-    std::cout << "count: " << (end - out) << "\n";
+    std::cout << "count: " << (last - result) << "\n";
 
     return 0;
 }
